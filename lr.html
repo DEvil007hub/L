@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A Pact Awaits You</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Gothic & Serif Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        gothic: ['Cinzel Decorative', 'serif'],
+                    },
+                    colors: {
+                        infernal: {
+                            obsidian: '#060304',
+                            charcoal: '#12090b',
+                            ember: '#dc2626',
+                            crimson: '#7f1d1d',
+                            blood: '#450a0a',
+                            gold: '#c28b48',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Abyssal Obsidian Background with Pulsing Hellfire Vignette */
+        html, body {
+            min-height: 100dvh;
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            overscroll-behavior: none;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 60%, #1d070a 0%, #0d0406 45%, #030102 100%);
+            -webkit-tap-highlight-color: transparent;
+            color: #f3e8e2;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 60%, #1d070a 0%, #0d0406 45%, #030102 100%);
+            -webkit-tap-highlight-color: transparent;
+            color: #f3e8e2;
+        }
+
+        /* Subtle Full-Screen Noise Texture Overlay */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Layered Volumetric Crimson Mist */
+        .mist-layer {
+            position: fixed;
+            inset: -10%;
+            pointer-events: none;
+            z-index: 1;
+            background:
+                radial-gradient(ellipse 65% 45% at 22% 85%, rgba(153, 27, 27, 0.2) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 40% at 78% 18%, rgba(127, 29, 29, 0.14) 0%, transparent 65%),
+                radial-gradient(circle at 50% 58%, rgba(220, 38, 38, 0.11) 0%, transparent 55%);
+            animation: mistPulse 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes mistPulse {
+            0% { opacity: 0.65; transform: scale(1) translateY(0); }
+            100% { opacity: 1; transform: scale(1.06) translateY(-10px); }
+        }
+
+        /* 7. Slow-Drifting Abyssal Fog / Smoke Layers */
+        .fog-layer {
+            position: fixed;
+            bottom: -15%;
+            left: -20%;
+            width: 140%;
+            height: 55vh;
+            pointer-events: none;
+            z-index: 2;
+            background:
+                radial-gradient(ellipse 40% 55% at 20% 80%, rgba(127, 29, 29, 0.16) 0%, transparent 70%),
+                radial-gradient(ellipse 45% 60% at 55% 88%, rgba(69, 10, 10, 0.28) 0%, transparent 72%),
+                radial-gradient(ellipse 35% 50% at 85% 78%, rgba(153, 27, 27, 0.14) 0%, transparent 68%);
+            filter: blur(18px);
+            animation: fogDrift 22s ease-in-out infinite alternate;
+        }
+        .fog-layer-2 {
+            bottom: -18%;
+            height: 45vh;
+            opacity: 0.7;
+            animation: fogDrift 28s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes fogDrift {
+            0% { transform: translateX(-4%) translateY(0); }
+            100% { transform: translateX(4%) translateY(-14px); }
+        }
+
+        /* 1. Rotating Occult / Runic Summoning Ring */
+        .runic-ring-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: min(92vw, 560px);
+            height: min(92vw, 560px);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.42;
+            transition: opacity 0.8s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+        }
+        .runic-ring-svg {
+            width: 100%;
+            height: 100%;
+            animation: runicSpin 72s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(220, 38, 38, 0.4));
+        }
+        .runic-ring-inner {
+            transform-origin: 200px 200px;
+            animation: runicSpinReverse 46s linear infinite;
+        }
+        @keyframes runicSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes runicSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        body.is-open .runic-ring-container {
+            opacity: 0.82;
+            transform: translate(-50%, -50%) scale(1.16);
+            filter: drop-shadow(0 0 36px rgba(239, 68, 68, 0.72));
+        }
+        body.is-open .runic-ring-svg {
+            animation-duration: 18s;
+        }
+        body.is-open .runic-ring-inner {
+            animation-duration: 11s;
+        }
+
+        /* 2. Micro Screen Shake & Crimson-Gold Flash on Shatter */
+        body.shake-it .scene {
+            animation: infernalShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+        @keyframes infernalShake {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            12% { transform: translate3d(-6px, 4px, 0) rotate(-0.6deg); }
+            24% { transform: translate3d(7px, -5px, 0) rotate(0.7deg); }
+            36% { transform: translate3d(-5px, -3px, 0) rotate(-0.4deg); }
+            48% { transform: translate3d(5px, 4px, 0) rotate(0.4deg); }
+            64% { transform: translate3d(-3px, 2px, 0); }
+            80% { transform: translate3d(2px, -1px, 0); }
+        }
+        .flash-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            opacity: 0;
+            background: radial-gradient(circle at 50% 55%, rgba(254, 240, 138, 0.55) 0%, rgba(220, 38, 38, 0.35) 35%, transparent 72%);
+        }
+        .flash-overlay.trigger {
+            animation: flashBurst 0.58s ease-out forwards;
+        }
+        @keyframes flashBurst {
+            0% { opacity: 0.95; }
+            100% { opacity: 0; }
+        }
+
+        /* Full-Screen Canvas for Embers, Sparks & Ash */
+        #infernalCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* 3D Perspective Stage */
+        .scene {
+            perspective: 1400px;
+            z-index: 10;
+        }
+
+        /* Tilt Wrapper (controlled by JS pointer tracking when closed) */
+        .envelope-tilt {
+            transform-style: preserve-3d;
+            transition: transform 0.22s ease-out;
+            will-change: transform;
+        }
+
+        /* Gentle Sinister Float when closed */
+        .envelope-float {
+            animation: sinisterFloat 5.5s ease-in-out infinite;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        @keyframes sinisterFloat {
+            0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+            50% { transform: translateY(-11px) rotate(0.8deg); }
+        }
+
+        /* When OPEN: lower the envelope base clearly so the risen letter centers nicely */
+        .envelope-wrapper.is-open .envelope-float {
+            animation: none;
+            transform: translateY(115px) rotate(0deg);
+        }
+
+        @media (min-width: 640px) {
+            .envelope-wrapper.is-open .envelope-float {
+                transform: translateY(195px) rotate(0deg);
+            }
+        }
+
+        /* Charred Leather / Obsidian Envelope Body */
+        .envelope {
+            position: relative;
+            width: min(90vw, 395px);
+            height: min(60vw, 260px);
+            background:
+                linear-gradient(155deg, #1b0d11 0%, #0d0608 55%, #070304 100%);
+            border-radius: 0 0 12px 12px;
+            box-shadow:
+                0 28px 65px -8px rgba(0, 0, 0, 0.95),
+                0 0 36px -6px rgba(185, 28, 28, 0.38),
+                0 0 0 1px rgba(194, 139, 72, 0.32) inset;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: box-shadow 0.5s ease;
+        }
+
+        /* Subtle grain & scorched sheen on envelope exterior */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 0 0 12px 12px;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='en'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23en)'/%3E%3C/svg%3E");
+        }
+
+        /* 4. Dynamic Specular / Molten Foil Sheen */
+        .envelope-sheen {
+            position: absolute;
+            inset: 0;
+            border-radius: 0 0 12px 12px;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.55;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(248, 113, 113, 0.22) 0%, rgba(194, 139, 72, 0.12) 22%, transparent 56%);
+            mix-blend-mode: screen;
+            transition: opacity 0.4s ease;
+        }
+        .envelope-wrapper.is-open .envelope-sheen {
+            opacity: 0;
+        }
+
+        /* Crimson satin interior revealed behind flaps when open */
+        .envelope-lining {
+            position: absolute;
+            inset: 2px;
+            background:
+                radial-gradient(circle at 50% 25%, #5c1018 0%, #2a060a 65%, #120204 100%);
+            border-radius: 2px 2px 10px 10px;
+            z-index: 1;
+            box-shadow: inset 0 10px 28px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+        }
+
+        /* Faint arcane filigree inside the lining */
+        .envelope-lining::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(194, 139, 72, 0.22);
+            border-radius: 2px 2px 8px 8px;
+        }
+
+        .envelope-wrapper:not(.is-open) .envelope:hover {
+            box-shadow:
+                0 32px 70px -6px rgba(0, 0, 0, 0.98),
+                0 0 46px 0 rgba(220, 38, 38, 0.58),
+                0 0 0 1px rgba(220, 38, 38, 0.5) inset;
+        }
+
+        .envelope-wrapper.is-open .envelope {
+            cursor: default;
+            box-shadow:
+                0 34px 72px -12px rgba(0, 0, 0, 0.95),
+                0 0 34px -8px rgba(153, 27, 27, 0.35);
+        }
+
+        /* Left & Right Side Flaps */
+        .flap-left {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-top: calc(min(60vw, 260px) / 2) solid transparent;
+            border-bottom: calc(min(60vw, 260px) / 2) solid transparent;
+            border-left: calc(min(90vw, 395px) / 2) solid #190c10;
+            z-index: 3;
+            pointer-events: none;
+            filter: drop-shadow(2px 0 4px rgba(0, 0, 0, 0.72));
+        }
+
+        .flap-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-top: calc(min(60vw, 260px) / 2) solid transparent;
+            border-bottom: calc(min(60vw, 260px) / 2) solid transparent;
+            border-right: calc(min(90vw, 395px) / 2) solid #140a0d;
+            z-index: 3;
+            pointer-events: none;
+            filter: drop-shadow(-2px 0 4px rgba(0, 0, 0, 0.72));
+        }
+
+        /* Bottom Flap with Ember Edge & Gold Filigree Line */
+        .flap-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: calc(min(90vw, 395px) / 2) solid transparent;
+            border-right: calc(min(90vw, 395px) / 2) solid transparent;
+            border-bottom: calc(min(60vw, 260px) * 0.56) solid #1f0e13;
+            z-index: 4;
+            border-radius: 0 0 12px 12px;
+            pointer-events: none;
+            filter: drop-shadow(0 -4px 8px rgba(0, 0, 0, 0.65));
+        }
+
+        .flap-bottom::after {
+            content: '';
+            position: absolute;
+            bottom: calc(min(60vw, 260px) * -0.56 + 1px);
+            left: calc(min(90vw, 395px) / -2);
+            width: min(90vw, 395px);
+            height: 100%;
+            border-bottom: 1.5px solid rgba(220, 38, 38, 0.55);
+            box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
+            border-radius: 0 0 12px 12px;
+        }
+
+        /* Top 3D Animated Flap */
+        .flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: calc(min(90vw, 395px) / 2) solid transparent;
+            border-right: calc(min(90vw, 395px) / 2) solid transparent;
+            border-top: calc(min(60vw, 260px) * 0.58) solid #261217;
+            transform-origin: top center;
+            transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s 0.32s;
+            z-index: 6;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.8));
+        }
+
+        /* Delicate gold corner trim on closed envelope */
+        .envelope-corner {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-color: rgba(194, 139, 72, 0.45);
+            border-style: solid;
+            z-index: 5;
+            pointer-events: none;
+        }
+        .corner-bl { bottom: 6px; left: 6px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
+        .corner-br { bottom: 6px; right: 6px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+
+        /* Molten Crimson Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: calc(min(60vw, 260px) * 0.55);
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 74px;
+            height: 74px;
+            background: radial-gradient(circle at 30% 25%, #f87171 0%, #dc2626 24%, #88131a 62%, #3b0709 92%, #240304 100%);
+            border-radius: 47% 53% 49% 51% / 53% 47% 52% 48%;
+            z-index: 7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 10px 24px rgba(0, 0, 0, 0.9),
+                0 0 22px rgba(220, 38, 38, 0.58),
+                inset 0 2px 6px rgba(254, 202, 202, 0.42),
+                inset 0 -5px 10px rgba(25, 0, 0, 0.88);
+            border: 2px solid rgba(248, 113, 113, 0.48);
+            animation: sealPulse 2.8s ease-in-out infinite;
+            transition: transform 0.35s ease, opacity 0.3s ease;
+        }
+
+        /* Realistic inner pressed wax rim */
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            border: 1px solid rgba(254, 202, 202, 0.25);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+        }
+
+        @keyframes sealPulse {
+            0%, 100% {
+                box-shadow:
+                    0 10px 24px rgba(0, 0, 0, 0.9),
+                    0 0 18px rgba(220, 38, 38, 0.52),
+                    inset 0 2px 6px rgba(254, 202, 202, 0.42),
+                    inset 0 -5px 10px rgba(25, 0, 0, 0.88);
+            }
+            50% {
+                box-shadow:
+                    0 10px 26px rgba(0, 0, 0, 0.92),
+                    0 0 32px rgba(239, 68, 68, 0.88),
+                    inset 0 2px 6px rgba(254, 226, 226, 0.55),
+                    inset 0 -5px 10px rgba(25, 0, 0, 0.88);
+            }
+        }
+
+        .envelope-wrapper:not(.is-open) .envelope:hover .wax-seal {
+            transform: translate(-50%, -50%) scale(1.09);
+        }
+
+        /* Shatter Ring Burst on Open */
+        .seal-shockwave {
+            position: absolute;
+            top: calc(min(60vw, 260px) * 0.55);
+            left: 50%;
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0.4);
+            border: 2px solid rgba(248, 113, 113, 0.9);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 8;
+        }
+
+        .envelope-wrapper.is-open .seal-shockwave {
+            animation: shockwaveExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes shockwaveExpand {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.95; border-width: 3px; }
+            100% { transform: translate(-50%, -50%) scale(3.1); opacity: 0; border-width: 0.5px; }
+        }
+
+        /* Opened State Animations */
+        .envelope-wrapper.is-open .flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s 0.18s;
+        }
+
+        .envelope-wrapper.is-open .wax-seal {
+            animation: none;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.45);
+            pointer-events: none;
+        }
+
+        /* Aged Dark Parchment Letter Card */
+        .letter {
+            position: absolute;
+            left: 50%;
+            bottom: 8px;
+            transform: translateX(-50%) translateY(0);
+            width: 91%;
+            height: 88%;
+            background: radial-gradient(circle at 50% 0%, #261316 0%, #150a0c 58%, #0c0506 100%);
+            border-radius: 6px;
+            z-index: 2;
+            padding: 12px;
+            box-shadow:
+                0 6px 20px rgba(0, 0, 0, 0.8),
+                inset 0 0 36px rgba(0, 0, 0, 0.92);
+            border: 1px solid rgba(194, 139, 72, 0.42);
+            transition: transform 0.58s cubic-bezier(0.34, 1.4, 0.64, 1) 0s, height 0.45s ease, z-index 0.1s 0.18s, box-shadow 0.45s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Subtle paper texture on letter */
+        .letter::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='ln'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ln)'/%3E%3C/svg%3E");
+        }
+
+        /* 5. Flickering Candlelight Illumination on Living Parchment */
+        .letter::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(circle at 50% 15%, rgba(251, 146, 60, 0.13) 0%, rgba(220, 38, 38, 0.06) 40%, transparent 72%);
+            animation: candleFlicker 3.4s ease-in-out infinite alternate;
+        }
+        @keyframes candleFlicker {
+            0% { opacity: 0.55; transform: scale(1); }
+            35% { opacity: 0.92; transform: scale(1.03); }
+            65% { opacity: 0.65; transform: scale(0.99); }
+            100% { opacity: 1; transform: scale(1.04); }
+        }
+
+        /* Open state: slides cleanly into the center of the screen, never clips */
+        .envelope-wrapper.is-open .letter {
+            transform: translateX(-50%) translateY(-30%);
+            height: 162%;
+            z-index: 12;
+            box-shadow:
+                0 28px 60px -8px rgba(0, 0, 0, 0.98),
+                0 0 34px -6px rgba(185, 28, 28, 0.45),
+                inset 0 0 32px rgba(0, 0, 0, 0.9);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s, height 0.55s ease 0.38s, z-index 0.1s 0.38s, box-shadow 0.55s ease 0.38s;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-wrapper.is-open .letter {
+                transform: translateX(-50%) translateY(-44%);
+                height: 148%;
+            }
+        }
+
+        /* Ornate Crimson & Gold Inner Border */
+        .letter-inner {
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(194, 139, 72, 0.38);
+            border-radius: 4px;
+            height: 100%;
+            padding: 16px 18px 14px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-image:
+                linear-gradient(to right, rgba(220, 38, 38, 0.1) 0%, transparent 14%, transparent 86%, rgba(220, 38, 38, 0.1) 100%);
+        }
+
+        .letter-inner::before,
+        .letter-inner::after {
+            content: '✦';
+            position: absolute;
+            font-size: 10px;
+            color: rgba(194, 139, 72, 0.7);
+        }
+        .letter-inner::before { top: 4px; left: 7px; }
+        .letter-inner::after { top: 4px; right: 7px; }
+
+        /* Watermark Trident Sigil behind the message text */
+        .watermark-sigil {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            color: rgba(153, 27, 27, 0.14);
+            pointer-events: none;
+            z-index: 0;
+            animation: watermarkPulse 4.5s ease-in-out infinite alternate;
+        }
+        @keyframes watermarkPulse {
+            0% { opacity: 0.65; transform: translate(-50%, -50%) scale(0.97); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); filter: drop-shadow(0 0 12px rgba(220, 38, 38, 0.35)); }
+        }
+
+        /* Delicate Golden-Ember Drop Cap on First Letter */
+        #displayMessage::first-letter {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.05em;
+            line-height: 0.9;
+            float: left;
+            padding-right: 6px;
+            padding-top: 2px;
+            color: #d99b52;
+            text-shadow: 0 0 12px rgba(220, 38, 38, 0.55);
+        }
+
+        /* Ember-Fade Reveal Animation for the Letter Content */
+        .ember-reveal {
+            opacity: 0;
+            filter: blur(3px);
+            transform: translateY(6px);
+            transition: opacity 0.8s ease 0.78s, filter 0.85s ease 0.78s, transform 0.8s ease 0.78s;
+        }
+
+        .envelope-wrapper.is-open .ember-reveal {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* Custom subtle scrollbar */
+        .letter-scroll::-webkit-scrollbar { width: 3px; }
+        .letter-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+        .letter-scroll::-webkit-scrollbar-thumb { background: rgba(185, 28, 28, 0.6); border-radius: 4px; }
+
+        /* Open Actions Bar */
+        .open-actions {
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.5s ease 0.8s, transform 0.5s ease 0.8s;
+        }
+
+        .envelope-wrapper.is-open .open-actions {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.94) translateY(12px);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center relative select-none font-sans p-4">
+
+    <!-- Layered Volumetric Crimson Mist -->
+    <div class="mist-layer" aria-hidden="true"></div>
+
+    <!-- Slow-Drifting Abyssal Fog Layers -->
+    <div class="fog-layer" aria-hidden="true"></div>
+    <div class="fog-layer fog-layer-2" aria-hidden="true"></div>
+
+    <!-- Rotating Occult / Runic Summoning Ring -->
+    <div class="runic-ring-container" aria-hidden="true">
+        <svg class="runic-ring-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="200" cy="200" r="190" stroke="rgba(220,38,38,0.45)" stroke-width="1"/>
+            <circle cx="200" cy="200" r="176" stroke="rgba(194,139,72,0.5)" stroke-width="1.2" stroke-dasharray="6 4"/>
+            <circle cx="200" cy="200" r="158" stroke="rgba(220,38,38,0.35)" stroke-width="0.8"/>
+            <!-- Outer arcane tick marks -->
+            <g stroke="rgba(194,139,72,0.6)" stroke-width="1.2">
+                <line x1="200" y1="10" x2="200" y2="24"/><line x1="200" y1="376" x2="200" y2="390"/>
+                <line x1="10" y1="200" x2="24" y2="200"/><line x1="376" y1="200" x2="390" y2="200"/>
+                <line x1="66" y1="66" x2="76" y2="76"/><line x1="324" y1="324" x2="334" y2="334"/>
+                <line x1="334" y1="66" x2="324" y2="76"/><line x1="76" y1="324" x2="66" y2="334"/>
+            </g>
+            <!-- Subtle Roman numerals around ring -->
+            <g fill="rgba(248,113,113,0.72)" font-family="Cinzel Decorative, serif" font-size="11" text-anchor="middle">
+                <text x="200" y="38">XII</text><text x="200" y="370">VI</text>
+                <text x="366" y="204">III</text><text x="34" y="204">IX</text>
+                <text x="282" y="64">I</text><text x="336" y="122">II</text>
+                <text x="336" y="286">IV</text><text x="282" y="344">V</text>
+                <text x="118" y="344">VII</text><text x="64" y="286">VIII</text>
+                <text x="64" y="122">X</text><text x="118" y="64">XI</text>
+            </g>
+            <!-- Counter-rotating inner star / sigil -->
+            <g class="runic-ring-inner">
+                <circle cx="200" cy="200" r="128" stroke="rgba(220,38,38,0.45)" stroke-width="1"/>
+                <polygon points="200,72 238,162 328,162 256,216 284,306 200,252 116,306 144,216 72,162 162,162" stroke="rgba(194,139,72,0.38)" stroke-width="1" fill="none"/>
+                <circle cx="200" cy="200" r="64" stroke="rgba(220,38,38,0.4)" stroke-width="1" stroke-dasharray="3 5"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Brief Crimson-Gold Flash Overlay -->
+    <div id="flashOverlay" class="flash-overlay" aria-hidden="true"></div>
+
+    <!-- Full-Screen HTML5 Canvas for Embers, Sparks & Ash -->
+    <canvas id="infernalCanvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle Cinematic Grain Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Top Subtle Header Controls -->
+    <header class="fixed top-4 inset-x-4 z-40 flex items-center justify-between pointer-events-none" style="top: max(1rem, env(safe-area-inset-top));">
+        <!-- Audio Mute / Unmute Toggle -->
+        <button id="audioToggleBtn" aria-label="Toggle infernal sound" title="Sound" class="pointer-events-auto flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-infernal-charcoal/85 hover:bg-infernal-crimson/45 text-amber-100/90 shadow-lg border border-red-900/70 backdrop-blur-md transition-all active:scale-95" style="-webkit-backdrop-filter: blur(12px); touch-action: manipulation;">
+            <svg id="iconSoundOn" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="iconSoundOff" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-red-400/60 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Main Envelope Scene -->
+    <main class="scene flex flex-col items-center justify-center w-full max-w-lg pt-14 sm:pt-16">
+        <div id="envelopeWrapper" class="envelope-wrapper flex flex-col items-center">
+            <div id="envelopeTilt" class="envelope-tilt">
+                <div class="envelope-float">
+                    <!-- Interactive Envelope -->
+                    <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Break the seal to open envelope">
+
+                        <!-- Dynamic Specular / Molten Foil Sheen -->
+                        <div id="envelopeSheen" class="envelope-sheen" aria-hidden="true"></div>
+
+                        <!-- Crimson Satin Lining Revealed When Open -->
+                        <div class="envelope-lining" aria-hidden="true"></div>
+
+                        <!-- Gold Corner Filigree -->
+                        <div class="envelope-corner corner-bl" aria-hidden="true"></div>
+                        <div class="envelope-corner corner-br" aria-hidden="true"></div>
+
+                        <!-- Dark Parchment Letter Inside (NO Greeting Line) -->
+                        <div id="letterCard" class="letter">
+                            <div class="letter-inner">
+                                <!-- Watermark Sigil -->
+                                <svg class="watermark-sigil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                    <path d="M12 22V3"/>
+                                    <path d="M6 6v4a6 6 0 0 0 12 0V6"/>
+                                    <path d="M4 6l2-3 2 3"/>
+                                    <path d="M10 4l2-3 2 3"/>
+                                    <path d="M16 6l2-3 2 3"/>
+                                    <circle cx="12" cy="12" r="9"/>
+                                </svg>
+
+                                <div class="relative z-10 flex flex-col flex-1 min-h-0 justify-center ember-reveal">
+                                    <!-- Decorative Infernal Top Crest -->
+                                    <div class="flex items-center justify-center mb-3 opacity-85">
+                                        <div class="h-px w-10 bg-gradient-to-r from-transparent to-infernal-gold/70"></div>
+                                        <svg class="w-4 h-4 mx-2 text-red-500 drop-shadow-[0_0_8px_rgba(220,38,38,0.85)]" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2C9.5 6 7 8.5 7 12.5C7 15.5 9.2 18 12 18C14.8 18 17 15.5 17 12.5C17 10 15.5 8 14.5 6.8C14.2 8.2 13.4 9 12.5 9.2C13.5 6.5 13 4 12 2ZM12 20C8.1 20 5 16.9 5 13C5 11.4 5.5 9.9 6.3 8.7C4.8 10.1 4 12.1 4 14.3C4 18.5 7.6 22 12 22C16.4 22 20 18.5 20 14.3C20 12.1 19.2 10.1 17.7 8.7C18.5 9.9 19 11.4 19 13C19 16.9 15.9 20 12 20Z"/>
+                                        </svg>
+                                        <div class="h-px w-10 bg-gradient-to-l from-transparent to-infernal-gold/70"></div>
+                                    </div>
+
+                                    <!-- Message Body Starts Directly (with Drop Cap) -->
+                                    <div class="letter-scroll overflow-y-auto max-h-[225px] sm:max-h-[255px] px-2" style="-webkit-overflow-scrolling: touch;">
+                                        <p id="displayMessage" class="font-serif text-[16px] sm:text-[19.5px] leading-relaxed text-amber-50/95 whitespace-pre-wrap text-left tracking-wide">Well, thank you for the block, darling. You've saved me the trouble of explaining myself. 🌹
+I told you from the very beginning, but you never cared to listen.
+I suppose this was the little proof that u r not meant for someone like me.
+All that excitement, all that enthusiasm, &amp; barely two weeks before the whole act falls apart. Hilarious…
+Such a promising entrance, such a disappointing performance)</p>
+                                    </div>
+                                </div>
+
+                                <!-- Signature Footer -->
+                                <div class="relative z-10 pt-3 mt-3 border-t border-red-900/55 flex items-end justify-between ember-reveal">
+                                    <span class="text-[10px] text-red-400/70 tracking-widest uppercase">Tap to reseal</span>
+                                    <div class="text-right">
+                                        <span id="displaySender" class="font-gothic text-sm sm:text-base text-red-400 drop-shadow-[0_0_8px_rgba(220,38,38,0.55)]">— The Devil</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Envelope Flaps -->
+                        <div class="flap-left"></div>
+                        <div class="flap-right"></div>
+                        <div class="flap-bottom"></div>
+                        <div class="flap-top"></div>
+
+                        <!-- Shockwave Burst Ring -->
+                        <div class="seal-shockwave" aria-hidden="true"></div>
+
+                        <!-- Molten Crimson Wax Seal with Embossed Trident -->
+                        <div id="waxSeal" class="wax-seal" aria-hidden="true">
+                            <svg class="w-8 h-8 text-amber-100/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22V3"/>
+                                <path d="M6 6v4a6 6 0 0 0 12 0V6"/>
+                                <path d="M4 6l2-3 2 3"/>
+                                <path d="M10 4l2-3 2 3"/>
+                                <path d="M16 6l2-3 2 3"/>
+                                <path d="M9 17h6"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons (Shown ONLY when open) -->
+            <div class="open-actions mt-32 sm:mt-48 flex flex-wrap items-center justify-center gap-2.5">
+                <button id="closeBtn" class="px-4 py-2 rounded-full bg-infernal-charcoal/90 hover:bg-red-950 text-amber-100/90 text-xs sm:text-sm font-medium shadow-lg border border-red-900/70 transition-all active:scale-95" style="touch-action: manipulation;">
+                    Seal It Again
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /* =========================================================
+           1. URL ENCODING / DECODING FOR TELEGRAM SHARING
+           ========================================================= */
+        function encodeB64(str) {
+            try {
+                return btoa(unescape(encodeURIComponent(str)));
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function decodeB64(str) {
+            try {
+                return decodeURIComponent(escape(atob(str)));
+            } catch (e) {
+                return null;
+            }
+        }
+
+        const displayMessage = document.getElementById('displayMessage');
+        const displaySender = document.getElementById('displaySender');
+
+        // Load custom message from URL query params (?m=...&s=...) if present
+        (function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const m = params.get('m');
+            const s = params.get('s');
+            if (m) {
+                const decodedM = decodeB64(m);
+                if (decodedM) displayMessage.textContent = decodedM;
+            }
+            if (s) {
+                const decodedS = decodeB64(s);
+                if (decodedS) displaySender.textContent = decodedS;
+            }
+        })();
+
+        function buildShareableURL(msg, sender) {
+            const base = window.location.href.split('?')[0];
+            const mEnc = encodeURIComponent(encodeB64(msg));
+            const sEnc = encodeURIComponent(encodeB64(sender));
+            return `${base}?m=${mEnc}&s=${sEnc}`;
+        }
+
+        /* =========================================================
+           2. PROCEDURAL WEB AUDIO API SOUND DESIGN (Zero external files)
+           ========================================================= */
+        let audioCtx = null;
+        let soundEnabled = true;
+        let ambienceStarted = false;
+        let ambienceGain = null;
+
+        function initAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                if (!ambienceStarted && soundEnabled) {
+                    startInfernalAmbience();
+                }
+            } catch (e) {}
+        }
+
+        function startInfernalAmbience() {
+            if (!audioCtx || ambienceStarted) return;
+            ambienceStarted = true;
+
+            // Subtle deep low-frequency drone / ember rumble
+            const osc = audioCtx.createOscillator();
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            ambienceGain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.value = 44;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 95;
+
+            lfo.type = 'sine';
+            lfo.frequency.value = 0.25;
+            lfoGain.gain.value = 18;
+            lfo.connect(lfoGain);
+            lfoGain.connect(filter.frequency);
+
+            ambienceGain.gain.value = soundEnabled ? 0.035 : 0;
+
+            osc.connect(filter);
+            filter.connect(ambienceGain);
+            ambienceGain.connect(audioCtx.destination);
+
+            osc.start();
+            lfo.start();
+        }
+
+        function playSealBreakSound() {
+            if (!soundEnabled || !audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            // 1. Deep Sub-Bass Boom
+            const boom = audioCtx.createOscillator();
+            const boomGain = audioCtx.createGain();
+            boom.type = 'sine';
+            boom.frequency.setValueAtTime(115, now);
+            boom.frequency.exponentialRampToValueAtTime(28, now + 0.75);
+            boomGain.gain.setValueAtTime(0.45, now);
+            boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+            boom.connect(boomGain);
+            boomGain.connect(audioCtx.destination);
+            boom.start(now);
+            boom.stop(now + 0.82);
+
+            // 1b. Resonant Cathedral / Infernal Bell Toll
+            const bellFreqs = [110, 164.8, 220];
+            bellFreqs.forEach((freq, idx) => {
+                const bell = audioCtx.createOscillator();
+                const bellGain = audioCtx.createGain();
+                bell.type = 'triangle';
+                bell.frequency.setValueAtTime(freq, now);
+                bellGain.gain.setValueAtTime(0.11 / (idx + 1), now);
+                bellGain.gain.exponentialRampToValueAtTime(0.0008, now + 2.2);
+                bell.connect(bellGain);
+                bellGain.connect(audioCtx.destination);
+                bell.start(now);
+                bell.stop(now + 2.25);
+            });
+
+            // 2. Crisp Wax Crack (short filtered noise burst)
+            const crackBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.14, audioCtx.sampleRate);
+            const data = crackBuffer.getChannelData(0);
+            for (let i = 0; i < data.length; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.025));
+            }
+            const crack = audioCtx.createBufferSource();
+            crack.buffer = crackBuffer;
+            const crackFilter = audioCtx.createBiquadFilter();
+            crackFilter.type = 'bandpass';
+            crackFilter.frequency.value = 1800;
+            const crackGain = audioCtx.createGain();
+            crackGain.gain.setValueAtTime(0.32, now);
+            crack.connect(crackFilter);
+            crackFilter.connect(crackGain);
+            crackGain.connect(audioCtx.destination);
+            crack.start(now);
+
+            // 3. Smooth Parchment Slide Rustle (delayed slightly)
+            const slideStart = now + 0.32;
+            const slideDur = 0.65;
+            const slideBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * slideDur, audioCtx.sampleRate);
+            const sData = slideBuf.getChannelData(0);
+            for (let i = 0; i < sData.length; i++) {
+                const env = Math.sin((i / sData.length) * Math.PI);
+                sData[i] = (Math.random() * 2 - 1) * env;
+            }
+            const slide = audioCtx.createBufferSource();
+            slide.buffer = slideBuf;
+            const slideFilter = audioCtx.createBiquadFilter();
+            slideFilter.type = 'bandpass';
+            slideFilter.frequency.setValueAtTime(750, slideStart);
+            slideFilter.frequency.linearRampToValueAtTime(1450, slideStart + slideDur);
+            const slideGain = audioCtx.createGain();
+            slideGain.gain.setValueAtTime(0.11, slideStart);
+            slide.connect(slideFilter);
+            slideFilter.connect(slideGain);
+            slideGain.connect(audioCtx.destination);
+            slide.start(slideStart);
+        }
+
+        function playResealSound() {
+            if (!soundEnabled || !audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(48, now + 0.28);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.32);
+        }
+
+        const audioToggleBtn = document.getElementById('audioToggleBtn');
+        const iconSoundOn = document.getElementById('iconSoundOn');
+        const iconSoundOff = document.getElementById('iconSoundOff');
+
+        audioToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            iconSoundOn.classList.toggle('hidden', !soundEnabled);
+            iconSoundOff.classList.toggle('hidden', soundEnabled);
+            if (soundEnabled) {
+                initAudio();
+                if (ambienceGain) ambienceGain.gain.setTargetAtTime(0.035, audioCtx.currentTime, 0.25);
+            } else if (ambienceGain && audioCtx) {
+                ambienceGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15);
+            }
+        });
+
+        /* =========================================================
+           3. HTML5 CANVAS EMBER, ASH & SEAL SHATTER PARTICLE ENGINE
+           ========================================================= */
+        const canvas = document.getElementById('infernalCanvas');
+        const ctx = canvas.getContext('2d');
+        let cw = window.innerWidth;
+        let ch = window.innerHeight;
+
+        function resizeCanvas() {
+            cw = window.innerWidth;
+            ch = window.innerHeight;
+            canvas.width = cw;
+            canvas.height = ch;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const embers = [];
+        const bursts = [];
+
+        class Ember {
+            constructor(randomY = false) {
+                this.reset(randomY);
+            }
+            reset(randomY = false) {
+                this.x = Math.random() * cw;
+                this.y = randomY ? Math.random() * ch : ch + 10 + Math.random() * 40;
+                this.radius = Math.random() * 2.4 + 0.7;
+                this.speedY = Math.random() * 0.9 + 0.35;
+                this.swayAmp = Math.random() * 0.6 + 0.15;
+                this.swayFreq = Math.random() * 0.02 + 0.008;
+                this.phase = Math.random() * Math.PI * 2;
+                this.alpha = Math.random() * 0.65 + 0.25;
+                this.isAsh = Math.random() < 0.28;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.phase += this.swayFreq;
+                this.x += Math.sin(this.phase) * this.swayAmp;
+                if (this.y < -15) this.reset(false);
+            }
+            draw() {
+                ctx.save();
+                if (this.isAsh) {
+                    ctx.fillStyle = `rgba(190, 160, 155, ${this.alpha * 0.35})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius * 0.85, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius * 3.5);
+                    grad.addColorStop(0, `rgba(254, 240, 138, ${this.alpha})`);
+                    grad.addColorStop(0.35, `rgba(249, 115, 22, ${this.alpha * 0.85})`);
+                    grad.addColorStop(1, 'rgba(220, 38, 38, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius * 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function spawnSealBurst(originX, originY) {
+            for (let i = 0; i < 68; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 8.2 + 2.0;
+                bursts.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.5,
+                    size: Math.random() * 4.6 + 1.5,
+                    life: 1,
+                    decay: Math.random() * 0.02 + 0.012,
+                    isWax: i < 24
+                });
+            }
+        }
+
+        function spawnCursorEmber(x, y) {
+            bursts.push({
+                x: x + (Math.random() - 0.5) * 8,
+                y: y + (Math.random() - 0.5) * 8,
+                vx: (Math.random() - 0.5) * 0.8,
+                vy: -Math.random() * 1.4 - 0.5,
+                size: Math.random() * 2.6 + 1.0,
+                life: 0.9,
+                decay: Math.random() * 0.032 + 0.024,
+                isWax: false
+            });
+        }
+
+        for (let i = 0; i < 65; i++) embers.push(new Ember(true));
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, cw, ch);
+
+            for (let i = 0; i < embers.length; i++) {
+                embers[i].update();
+                embers[i].draw();
+            }
+
+            for (let i = bursts.length - 1; i >= 0; i--) {
+                const p = bursts[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.14; // gravity
+                p.vx *= 0.97;
+                p.life -= p.decay;
+
+                if (p.life <= 0) {
+                    bursts.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.life;
+                ctx.fillStyle = p.isWax ? '#991b1b' : '#fb923c';
+                ctx.shadowColor = p.isWax ? '#dc2626' : '#fde047';
+                ctx.shadowBlur = p.isWax ? 6 : 12;
+                ctx.beginPath();
+                if (p.isWax) {
+                    ctx.rect(p.x, p.y, p.size, p.size * 0.8);
+                } else {
+                    ctx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
+                }
+                ctx.fill();
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Start particle animation loop
+        animateParticles();
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('orientationchange', () => {
+            setTimeout(resizeCanvas, 150);
+        });
+
+        /* =========================================================
+           4. INTERACTIVE 3D ENVELOPE TILT & OPEN/CLOSE LOGIC
+           ========================================================= */
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const envelopeTilt = document.getElementById('envelopeTilt');
+        const envelope = document.getElementById('envelope');
+        const envelopeSheen = document.getElementById('envelopeSheen');
+        const flashOverlay = document.getElementById('flashOverlay');
+        const waxSeal = document.getElementById('waxSeal');
+        const letterCard = document.getElementById('letterCard');
+        const closeBtn = document.getElementById('closeBtn');
+
+        let isOpen = false;
+
+        // Gentle 3D tilt, dynamic specular foil sheen & molten cursor trail
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth >= 640 && Math.random() < 0.65) {
+                spawnCursorEmber(e.clientX, e.clientY);
+            }
+            if (isOpen || window.innerWidth < 640) return;
+            const normX = (e.clientX / window.innerWidth - 0.5) * 2;
+            const normY = (e.clientY / window.innerHeight - 0.5) * 2;
+            envelopeTilt.style.transform = `rotateY(${normX * 10}deg) rotateX(${-normY * 8}deg)`;
+            envelopeSheen.style.setProperty('--mx', `${(e.clientX / window.innerWidth) * 100}%`);
+            envelopeSheen.style.setProperty('--my', `${(e.clientY / window.innerHeight) * 100}%`);
+        });
+
+        function openEnvelope() {
+            if (isOpen) return;
+            try {
+                initAudio();
+                playSealBreakSound();
+            } catch (e) {}
+
+            // Micro-screen-shake & crimson-gold radial flash
+            document.body.classList.remove('shake-it');
+            void document.body.offsetWidth;
+            document.body.classList.add('shake-it');
+            flashOverlay.classList.remove('trigger');
+            void flashOverlay.offsetWidth;
+            flashOverlay.classList.add('trigger');
+
+            const rect = waxSeal.getBoundingClientRect();
+            spawnSealBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+            envelopeTilt.style.transform = 'rotateY(0deg) rotateX(0deg)';
+            isOpen = true;
+            document.body.classList.add('is-open');
+            envelopeWrapper.classList.add('is-open');
+        }
+
+        function closeEnvelope() {
+            if (!isOpen) return;
+            try {
+                playResealSound();
+            } catch (e) {}
+            isOpen = false;
+            document.body.classList.remove('is-open');
+            envelopeWrapper.classList.remove('is-open');
+        }
+
+        envelope.addEventListener('click', () => { if (!isOpen) openEnvelope(); });
+        envelope.addEventListener('keydown', (e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && !isOpen) {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        letterCard.addEventListener('click', (e) => {
+            if (isOpen) {
+                e.stopPropagation();
+                closeEnvelope();
+            }
+        });
+
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeEnvelope();
+        });
+    </script>
+</body>
+</html>
